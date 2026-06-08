@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devi ji aaajaoo naa</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* CSS Keyframes for the floating effect */
+        @keyframes float {
+            0%, 100% {
+                transform: translatey(-10px);
+            }
+            50% {
+                transform: translatey(10px);
+            }
+        }
+
+        @keyframes scaleupdown {
+            0%, 100% {
+                transform: scale(100%);
+            }
+            50%{
+                transform:scale(107%);
+            }
+        }
+
+        @keyframes scaledownup {
+            0%, 100% {
+                transform: scale(92%);
+            }
+            50%{
+                transform:scale(84%);
+            }
+        }
+        
+        #moving {
+            transition: left 0.2s ease, top 0.2s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-red-100 p-0 overflow-hidden">
+    <div class="w-full absolute left-50 top-50 translate-[-50%] animate-[float_3s_ease-in-out_infinite]">
+        <img id="devi-image" class="p-0 m-0 w-full h-auto" src="Gemini_Generated_Image_q8kyxhq8kyxhq8ky-removebg-preview.png" alt="">
+    </div>
+    
+    <!-- Wrapped main UI inside a targeted content container -->
+    <div id="main-content" class="w-full h-dvh flex flex-col items-center justify-center relative">
+        <div class="pt-40 font-bold text-5xl text-center tangerine-regular">Aayu devi aap aajaiyee naa tuition 11 ko...</div>
+        <div id="dynamic" class="mb-5 tangerine-bold text-2xl">please aajao naa ......</div>
+        
+        <button id="accept-btn" class="animate-[scaleupdown_3s_ease-in-out_infinite] mb-10 border border-pink-600 border-3 rounded p-5 bg-pink-200 text-pink-600 z-10 cursor-pointer">
+            aajungi okiee
+        </button>
+        
+        <button id="moving" class="animate-[scaledownup_3s_ease-in-out_infinite] border border-blue-600 border-3 rounded p-5 bg-blue-200 text-blue-600 z-10">
+            nope 15 ko hi aungii
+        </button>
+    </div>
+
+    <script>
+        // Class responsible for updating text messages and evading interactions
+        class ButtonEvader {
+            constructor(buttonId, imageId, textId) {
+                this.button = document.getElementById(buttonId);
+                this.imageElement = document.getElementById(imageId);
+                this.textElement = document.getElementById(textId);
+                
+                this.hasBeenTargeted = false; 
+                this.thirdImageSrc = "Gemini_Generated_Image_uolnb5uolnb5uoln-removebg-preview.png";
+
+                this.textIndex = 0;
+                this.messages = [
+                    "maan jaaoooo",
+                    "essi baat krogi",
+                    "please please please please",
+                    "oyeee aaayuu kitthe chalii aajaao naa tuition"
+                ];
+
+                this.initEvents();
+            }
+
+            initEvents() {
+                this.button.addEventListener('mouseover', () => this.handleInteraction());
+                this.button.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    this.handleInteraction();
+                });
+            }
+
+            handleInteraction() {
+                this.evade();
+                this.changeImageOnFirstTry();
+                this.cycleText();
+            }
+
+            changeImageOnFirstTry() {
+                if (!this.hasBeenTargeted) {
+                    this.imageElement.src = this.thirdImageSrc;
+                    this.hasBeenTargeted = true;
+                }
+            }
+
+            cycleText() {
+                this.textElement.innerText = this.messages[this.textIndex];
+                this.textIndex = (this.textIndex + 1) % this.messages.length;
+            }
+
+            evade() {
+                if (this.button.style.position !== 'absolute') {
+                    this.button.style.position = 'absolute';
+                }
+
+                const maxX = window.innerWidth - this.button.offsetWidth;
+                const maxY = window.innerHeight - this.button.offsetHeight;
+
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+
+                this.button.style.left = `${randomX}px`;
+                this.button.style.top = `${randomY}px`;
+            }
+        }
+
+        // Class responsible for handling page layouts and the final success state
+        class PageManager {
+            constructor(acceptBtnId, contentId, imageId) {
+                this.acceptButton = document.getElementById(acceptBtnId);
+                this.contentContainer = document.getElementById(contentId);
+                this.imageElement = document.getElementById(imageId);
+                this.thirdImageSrc = "Gemini_Generated_Image_u97crqu97crqu97c-removebg-preview.png";
+                
+                this.initEvents();
+            }
+
+            initEvents() {
+                this.acceptButton.addEventListener('click', () => this.showSuccessState());
+            }
+
+            showSuccessState() {
+                // 1. Force state to show the 3rd image layout
+                this.imageElement.src = this.thirdImageSrc;
+
+                // 2. Clear old text and action buttons
+                this.contentContainer.innerHTML = "";
+
+                // 3. Inject new layout structured with tangerine-regular styles
+                this.contentContainer.className = "w-full h-dvh flex flex-col items-center justify-center relative p-6 text-center";
+                
+                this.contentContainer.innerHTML = `
+                    <div class="font-bold text-5xl tangerine-regular mb-4">
+                        thankewww aayu jii..........
+                    </div>
+                    <div class="font-bold text-4xl tangerine-regular mb-4">
+                        mujhe pata thaaa aap jada time tak door nhi rhe paaogi hamseee.............
+                    </div>
+                    <div class="font-bold text-5xl tangerine-regular">
+                        thankewww jiiiii
+                    </div>
+                `;
+            }
+        }
+
+        // Initialize application orchestrators
+        document.addEventListener('DOMContentLoaded', () => {
+            new ButtonEvader('moving', 'devi-image', 'dynamic');
+            new PageManager('accept-btn', 'main-content', 'devi-image');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+.tangerine-regular {
+  font-family: "Tangerine", cursive;
+  font-weight: 900;
+  font-style: bold;
+  color:maroon
+}
+
+.tangerine-bold {
+  font-family: "Tangerine", cursive;
+  font-weight: 900;
+  font-style: normal;
+  color:rgba(128, 26, 0, 0.565)
+}
